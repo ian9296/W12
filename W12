@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <title>HW12</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    /* 如果有自訂 CSS 樣式請寫在這裡 */
+    th, td {
+      vertical-align: middle !important;
+      text-align: center;
+    }
+    input[type="number"] {
+      width: 80px;
+      text-align: center;
+    }
+ 
+  </style>
+</head>
+<body class="w3-container w3-center">
+
+  <form class="w3-large" style="width:auto; margin:auto;">
+    <table class="w3-table w3-striped w3-border w3-center" border="1" style="width:auto; margin:auto;">
+      <caption class="w3-xxlarge w3-text-red">訂購單</caption>
+      <tr class="w3-blue">
+        <td class="w3-center">品名</td>
+        <td class="w3-center">圖片</td>
+        <td class="w3-center">單價</td>
+        <td class="w3-center">數量</td>
+        <td class="w3-center">小計</td>
+      </tr>
+      <tr>
+        <td>蛋糕</td>
+        <td><img src="pic1.jpg" height="100" width="150" alt="蛋糕"></td>
+        <td><p id="p1">100</p></td>
+        <td><input id="q1" name="q1" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+        <td><p id="s1">0</p></td>
+      </tr>
+      <tr>
+        <td>法國麵包</td>
+        <td><img src="pic2.jpg" height="100" width="150" alt="法國麵包"></td>
+        <td><p id="p2">150</p></td>
+        <td><input id="q2" name="q2" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+        <td><p id="s2">0</p></td>
+      </tr>
+      <tr>
+        <td>月餅</td>
+        <td><img src="pic3.jpg" height="100" width="150" alt="月餅"></td>
+        <td><p id="p3">300</p></td>
+        <td><input id="q3" name="q3" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+        <td><p id="s3">0</p></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>合計</td>
+        <td><p id="total">0</p></td>
+      </tr>
+    </table>
+
+    <p class="w3-center">
+      <input class="w3-button w3-blue" type="submit" name="submit" value="檔案送出">
+    </p>
+  </form>
+
+ <footer class="w3-container w3-light-blue w3-padding-16 w3-margin-top">
+  <h2>4B455001 李依安</h2>
+</footer>
+
+  <script>
+    function calc() {
+      // 取得單價及數量
+      let price1 = Number(document.getElementById("p1").innerText);
+      let quantity1 = Number(document.getElementById("q1").value);
+
+      let price2 = Number(document.getElementById("p2").innerText);
+      let quantity2 = Number(document.getElementById("q2").value);
+
+      let price3 = Number(document.getElementById("p3").innerText);
+      let quantity3 = Number(document.getElementById("q3").value);
+
+      // 計算小計、總計
+      let subtotal1 = price1 * quantity1;
+      let subtotal2 = price2 * quantity2;
+      let subtotal3 = price3 * quantity3;
+
+      let total = subtotal1 + subtotal2 + subtotal3;
+
+      // 顯示小計
+      document.getElementById("s1").innerText = subtotal1;
+      document.getElementById("s2").innerText = subtotal2;
+      document.getElementById("s3").innerText = subtotal3;
+
+      // 顯示總計
+      document.getElementById("total").innerText = total;
+    }
+  </script>
+
+</body>
+</html>
